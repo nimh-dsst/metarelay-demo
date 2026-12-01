@@ -1,4 +1,5 @@
 # Local disk backend
 
-This folder will contain Markdown guides for running MetaRelay with the local
-disk (`file://`) backend. Walkthroughs will be added here.
+Guides for running MetaRelay with the local disk (`file://`) backend:
+
+- [Fiber photometry: local metadata to NWB](fiber_photometry.md)

@@ -43,7 +43,17 @@ backends and their configuration:
 | [eLabFTW](docs/elabftw/README.md) | `uv add "metarelay[elabftw]==0.1.0"` | An eLabFTW instance and API credentials |
 | [GitHub](docs/github/README.md) | `uv add "metarelay[github]==0.1.0"` | Repository access and a suitable token |
 
-The destination links lead to placeholder folders for future backend guides.
+The destination links lead to this repository's backend guides.
+
+## Fiber photometry workflow
+
+The [eLabFTW fiber photometry demo](docs/elabftw/fiber_photometry.md) writes
+synthetic session metadata to eLabFTW, reads it back through MetaRelay, and
+exports a validated NWB file using `ndx-fiber-photometry`. It includes a custom
+demo schema and an explicit mapping to NWB extension objects; MetaRelay 0.1.0
+does not yet provide those built in. The
+[local fiber photometry guide](docs/local/fiber_photometry.md) covers the same
+metadata and NWB export workflow using local storage.
 
 ## Demonstration: write, read, and update local metadata
 

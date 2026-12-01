@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "subject_id": "demo-mouse-001",
+  "species": "Mus musculus",
+  "session_id": "synthetic-photometry-001",
+  "session_description": "Synthetic fiber photometry session for demonstrating MetaRelay and NWB export.",
+  "session_start_time": "2026-12-01T15:00:00Z",
+  "indicator_label": "GCaMP6f",
+  "fiber": {
+    "location": "VTA",
+    "core_diameter_in_um": 400.0,
+    "numerical_aperture": 0.39,
+    "insertion_position_ap_in_mm": -3.3,
+    "insertion_position_ml_in_mm": 0.5,
+    "insertion_position_dv_in_mm": 0.0,
+    "depth_in_mm": 4.2,
+    "position_reference": "Bregma at the cortical surface; AP positive anterior, ML positive right, DV positive up.",
+    "hemisphere": "right"
+  },
+  "signal_excitation_wavelength_in_nm": 470.0,
+  "control_excitation_wavelength_in_nm": 405.0,
+  "emission_wavelength_in_nm": 525.0,
+  "sampling_rate_hz": 30.0,
+  "sample_count": 300
+}

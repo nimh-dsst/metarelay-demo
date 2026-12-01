@@ -5,8 +5,23 @@ description = "Validate and demonstrate the published MetaRelay Python package."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "metarelay==0.1.0",
+    "metarelay[elabftw]==0.1.0",
 ]
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+photometry = [
+    "ndx-fiber-photometry==0.2.4",
+    "ndx-ophys-devices==0.3.1",
+    "numpy>=2.5.5",
+    "pynwb>=4.2.0",
+]
