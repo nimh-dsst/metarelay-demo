@@ -124,3 +124,9 @@ validation with configured services. Keep credentials out of version control.
 For more examples, see the upstream [quickstart](https://nimh-dsst.github.io/MetaRelay/quickstart.html)
 and [examples](https://nimh-dsst.github.io/MetaRelay/examples.html). Repository
 instructions for GPT-6.1 sol are in [AGENTS.md](AGENTS.md).
+
+## AI usage statement
+
+This repository was constructed with the help of Codex using HHS ChatGPT 6.1 Sol
+Extra High Thinking. All outputs were reviewed and verified by the human
+authors, who take full responsibility for the content of this repository.
