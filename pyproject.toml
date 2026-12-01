@@ -19,6 +19,9 @@ pythonpath = ["."]
 dev = [
     "pytest>=9.2.0",
 ]
+github = [
+    "metarelay[github]==0.1.0",
+]
 labarchives = [
     "metarelay[labarchives]==0.1.0",
 ]

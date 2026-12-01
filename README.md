@@ -56,6 +56,8 @@ does not yet provide those built in. The
 metadata and NWB export workflow using local storage.
 The [LabArchives guide](docs/labarchives/fiber_photometry.md) covers browser
 login, notebook pages, and the same metadata-to-NWB workflow.
+The [GitHub guide](docs/github/fiber_photometry.md) covers token setup,
+repository branches and folders, and the same metadata-to-NWB workflow.
 
 ## Demonstration: write, read, and update local metadata
 
