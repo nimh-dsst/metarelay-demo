@@ -1,0 +1,12 @@
+[project]
+name = "metarelay-demo"
+version = "0.1.0"
+description = "Validate and demonstrate the published MetaRelay Python package."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "metarelay==0.1.0",
+]
+
+[tool.uv]
+package = false

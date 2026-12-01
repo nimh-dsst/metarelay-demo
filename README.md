@@ -15,14 +15,16 @@ Install uv using the official [uv installation instructions](https://docs.astral
 MetaRelay requires **Python 3.12 or newer**. From the repository directory, run:
 
 ```sh
-uv venv --python 3.12
-uv pip install "metarelay==0.1.0"
+uv sync --locked
 uv run python -c "from importlib.metadata import version; print(version('metarelay'))"
 ```
 
-The version check should print `0.1.0`. uv can download Python 3.12 if it is
-missing. These examples target MetaRelay 0.1.0, a pre-alpha release whose API
-may change.
+`uv sync --locked` creates the local `.venv` environment and installs the versions
+recorded in `uv.lock`. The project selects Python 3.12 through `.python-version`;
+uv can download it if needed. Dependencies are declared in `pyproject.toml`.
+
+The version check should print `0.1.0`. These examples target MetaRelay 0.1.0,
+a pre-alpha release whose API may change.
 
 ## Capabilities
 
@@ -37,9 +39,9 @@ backends and their configuration:
 | Destination | Installation | Prerequisites |
 | --- | --- | --- |
 | Local disk (`file://`) | Base package above | A writable directory |
-| LabArchives | `uv pip install "metarelay[labarchives]==0.1.0"` | LabArchives access and browser authentication |
-| eLabFTW | `uv pip install "metarelay[elabftw]==0.1.0"` | An eLabFTW instance and API credentials |
-| GitHub | `uv pip install "metarelay[github]==0.1.0"` | Repository access and a suitable token |
+| LabArchives | `uv add "metarelay[labarchives]==0.1.0"` | LabArchives access and browser authentication |
+| eLabFTW | `uv add "metarelay[elabftw]==0.1.0"` | An eLabFTW instance and API credentials |
+| GitHub | `uv add "metarelay[github]==0.1.0"` | Repository access and a suitable token |
 
 ## Demonstration: write, read, and update local metadata
 
