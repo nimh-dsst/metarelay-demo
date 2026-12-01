@@ -19,6 +19,9 @@ pythonpath = ["."]
 dev = [
     "pytest>=9.2.0",
 ]
+labarchives = [
+    "metarelay[labarchives]==0.1.0",
+]
 photometry = [
     "ndx-fiber-photometry==0.2.4",
     "ndx-ophys-devices==0.3.1",

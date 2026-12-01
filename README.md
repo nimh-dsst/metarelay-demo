@@ -54,6 +54,8 @@ demo schema and an explicit mapping to NWB extension objects; MetaRelay 0.1.0
 does not yet provide those built in. The
 [local fiber photometry guide](docs/local/fiber_photometry.md) covers the same
 metadata and NWB export workflow using local storage.
+The [LabArchives guide](docs/labarchives/fiber_photometry.md) covers browser
+login, notebook pages, and the same metadata-to-NWB workflow.
 
 ## Demonstration: write, read, and update local metadata
 

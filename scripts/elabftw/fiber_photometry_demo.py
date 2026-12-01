@@ -1,6 +1,7 @@
 """Write synthetic photometry metadata with MetaRelay, then export it to NWB."""
 
 import argparse
+from collections.abc import Callable
 from contextlib import closing
 import json
 from pathlib import Path
@@ -96,7 +97,10 @@ def open_session(local: Path | None) -> Session:
     return connect(f"elabftw://{host}/experiments", config)
 
 
-def write_metadata(args: argparse.Namespace) -> None:
+def write_metadata(
+    args: argparse.Namespace,
+    session_factory: Callable[[Path | None], Session] = open_session,
+) -> None:
     metadata = PhotometryMetadata.model_validate_json(args.metadata.read_text())
     record = Record(
         schema_id=SCHEMA_ID,
@@ -105,8 +109,10 @@ def write_metadata(args: argparse.Namespace) -> None:
         context={"subject_id": metadata.subject_id, "session_id": metadata.session_id},
         payload=metadata.model_dump(mode="json"),
     )
-    path = LogicalPath((args.category, args.entry or f"Fiber photometry demo {uuid4().hex[:12]}"))
-    with closing(open_session(args.local)) as session:
+    folders = LogicalPath.parse(getattr(args, "folder", ""))
+    entry = args.entry or f"Fiber photometry demo {uuid4().hex[:12]}"
+    path = LogicalPath((args.category, *folders.parts, entry))
+    with closing(session_factory(args.local)) as session:
         container = session.ensure_container(path, holds_records=True)
         print(f"Created/opened entry: {path} (native ID: {container.native_id})", flush=True)
         session.write_record(path, record, mode=WriteMode.CREATE)
@@ -223,13 +229,16 @@ def make_nwb(stored: StoredRecord) -> NWBFile:
     return nwb
 
 
-def export_nwb(args: argparse.Namespace) -> None:
+def export_nwb(
+    args: argparse.Namespace,
+    session_factory: Callable[[Path | None], Session] = open_session,
+) -> None:
     output = args.output or Path(f"artifacts/fiber_photometry/demo_{uuid4().hex[:12]}.nwb")
     if output.exists():
         raise FileExistsError(f"Output already exists: {output}. Choose a new --output path.")
 
     # Read from MetaRelay again; the exporter does not use the input JSON file.
-    with closing(open_session(args.local)) as session:
+    with closing(session_factory(args.local)) as session:
         stored = session.read_record(LogicalPath.parse(args.path), RECORD_ID)
     if stored.record.schema_id != SCHEMA_ID or stored.record.schema_version != 1:
         raise MetaRelayError("The stored record does not use the demo photometry schema v1.")
