@@ -38,10 +38,12 @@ backends and their configuration:
 
 | Destination | Installation | Prerequisites |
 | --- | --- | --- |
-| Local disk (`file://`) | Base package above | A writable directory |
-| LabArchives | `uv add "metarelay[labarchives]==0.1.0"` | LabArchives access and browser authentication |
-| eLabFTW | `uv add "metarelay[elabftw]==0.1.0"` | An eLabFTW instance and API credentials |
-| GitHub | `uv add "metarelay[github]==0.1.0"` | Repository access and a suitable token |
+| [Local disk (`file://`)](docs/local/README.md) | Base package above | A writable directory |
+| [LabArchives](docs/labarchives/README.md) | `uv add "metarelay[labarchives]==0.1.0"` | LabArchives access and browser authentication |
+| [eLabFTW](docs/elabftw/README.md) | `uv add "metarelay[elabftw]==0.1.0"` | An eLabFTW instance and API credentials |
+| [GitHub](docs/github/README.md) | `uv add "metarelay[github]==0.1.0"` | Repository access and a suitable token |
+
+The destination links lead to placeholder folders for future backend guides.
 
 ## Demonstration: write, read, and update local metadata
 
